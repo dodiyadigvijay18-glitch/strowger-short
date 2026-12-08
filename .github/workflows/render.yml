@@ -1,0 +1,24 @@
+name: Render Strowger Short
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        working-directory: code
+        run: npm install
+      - name: Run gates
+        working-directory: code
+        run: VIDEO=02_strowger npx tsx --tsconfig src/videos/02_strowger/tsconfig.json src/engine/check/gates.ts
+      - name: Render 1080x1920 Full HD Video
+        working-directory: code
+        run: VIDEO=02_strowger REMOTION_LOOK=full npx remotion render src/index.ts Video out/strowger_v3_full.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: strowger-v3-full-video
+          path: code/out/strowger_v3_full.mp4
