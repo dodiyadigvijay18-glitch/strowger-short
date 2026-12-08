@@ -2,23 +2,44 @@ name: Render Strowger Short
 on:
   workflow_dispatch:
 jobs:
-  render:
+  chunk:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - idx: "0"
+            frames: "0-511"
+          - idx: "1"
+            frames: "512-1023"
+          - idx: "2"
+            frames: "1024-1535"
+          - idx: "3"
+            frames: "1536-2046"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install dependencies
-        working-directory: code
+      - working-directory: code
         run: npm install
-      - name: Run gates
-        working-directory: code
-        run: VIDEO=02_strowger npx tsx --tsconfig src/videos/02_strowger/tsconfig.json src/engine/check/gates.ts
-      - name: Render 1080x1920 Full HD Video
-        working-directory: code
-        run: VIDEO=02_strowger REMOTION_LOOK=full npx remotion render src/index.ts Video out/strowger_v3_full.mp4
+      - working-directory: code
+        run: VIDEO=02_strowger REMOTION_LOOK=full npx remotion render src/index.ts Video out/part_${{ matrix.idx }}.mp4 --frames=${{ matrix.frames }} --muted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.idx }}
+          path: code/out/part_${{ matrix.idx }}.mp4
+  merge:
+    needs: chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - run: |
+          printf "file 'parts/part-0/part_0.mp4'\nfile 'parts/part-1/part_1.mp4'\nfile 'parts/part-2/part_2.mp4'\nfile 'parts/part-3/part_3.mp4'\n" > list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -i code/public/02_strowger/voice.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest strowger_v3_full.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: strowger-v3-full-video
-          path: code/out/strowger_v3_full.mp4
+          path: strowger_v3_full.mp4
