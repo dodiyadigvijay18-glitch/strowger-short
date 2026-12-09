@@ -23,7 +23,7 @@ jobs:
       - working-directory: code
         run: npm install
       - working-directory: code
-        run: VIDEO=02_strowger REMOTION_LOOK=full npx remotion render src/index.ts Video out/part_${{ matrix.idx }}.mp4 --frames=${{ matrix.frames }} --muted
+        run: VIDEO=02_strowger REMOTION_LOOK=full npx remotion render src/index.ts Video out/part_${{ matrix.idx }}.mp4 --frames=${{ matrix.frames }} --muted --timeout=180000 --gl=swangle
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.idx }}
