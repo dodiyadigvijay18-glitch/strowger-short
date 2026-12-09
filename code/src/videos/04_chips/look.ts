@@ -1,11 +1,14 @@
-// 04_chips light story: bright sunlit restaurant & kitchen interiors.
+// 04_chips light story (v2): vibrant daytime street hook + bright sunlit restaurant & kitchen interiors.
 import type {Tod} from '../../engine/look/look';
+import {SHOT_REAL} from './timeline';
 
-export const TOD: [number, Tod][] = [[0, 'indoor']];
+export const TOD: [number, Tod][] = [
+  [0, 'day'],
+  [SHOT_REAL.hook2, 'indoor'],
+];
 
 export const INTERIOR = {
   shots: [
-    'hook1',
     'hook2',
     'order1',
     'reject1',
