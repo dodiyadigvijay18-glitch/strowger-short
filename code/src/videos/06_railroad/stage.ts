@@ -1,4 +1,4 @@
-// 06_railroad staging: full-body FS/WS open framing, stride-matched walking (~1.2 m/s), lively NPCs.
+// 06_railroad staging: full-body FS/WS tight framing (~1.8-2.2m apart), stride-matched walking, lively NPCs.
 import {TOTAL, shotAt} from '../../engine/core/clock';
 import {autoGaze} from '../../engine/core/staging';
 import {PersonP, seq} from '../../engine/chars/rig';
@@ -29,7 +29,7 @@ export function stage(f: number): Stage {
 
   switch (s.name) {
     case 'hook1': {
-      // Stride-matched walk (21.2 -> 23.4 = 2.2m) in front of moving train, well clear of kid!
+      // Stride-matched walk (21.2 -> 23.4 = 2.2m) in front of moving train + crossing gate, clear of kid!
       const dur = (SHOT_START.hook2 ?? 113) - SHOT_START.hook1;
       const u = cl(lf / Math.max(1, dur - 15));
       const x = 21.2 + 2.2 * u;
@@ -57,77 +57,81 @@ export function stage(f: number): Stage {
     }
 
     case 'gap1': {
-      // Yard 1 (x=120): Engineer points at Expansion Gap beside him!
-      P.push({who: 'goldman', p: [118.4, 0, 7.5], ...seq(lf, [[0, 'point', 'proud'], [35, 'talk', 'happy']]), gaze: [120.0, 0.2, 6.6]});
-      P.push({who: 'shopper2', p: [121.6, 0, 7.5], act: 'idle', expr: 'surprised', gaze: [120.0, 0.2, 6.6]});
+      // Yard 1 (x=120): Tight duo framing right beside Expansion Gap!
+      P.push({who: 'goldman', p: [118.9, 0, 7.6], ...seq(lf, [[0, 'point', 'proud'], [35, 'talk', 'happy']]), gaze: [120.0, 0.2, 6.5]});
+      P.push({who: 'shopper2', p: [121.0, 0, 7.6], act: 'idle', expr: 'surprised', gaze: [120.0, 0.2, 6.5]});
       break;
     }
 
     case 'heat1': {
-      // Under blazing Sun + Thermometer!
-      P.push({who: 'goldman', p: [118.8, 0, 7.5], ...seq(lf, [[0, 'shrug', 'tired'], [25, 'point', 'worried']]), gaze: [120.0, 2.2, 6.4]});
+      // Under blazing animated Sun + rising Thermometer!
+      P.push({who: 'goldman', p: [118.9, 0, 7.6], ...seq(lf, [[0, 'shrug', 'tired'], [25, 'point', 'worried']]), gaze: [120.2, 1.8, 6.3]});
+      P.push({who: 'shopper2', p: [121.0, 0, 7.6], act: 'shrug', expr: 'tired', gaze: [120.2, 1.8, 6.3]});
       break;
     }
 
     case 'kink1': {
-      // Track buckles into S-curve Sun Kink!
-      P.push({who: 'goldman', p: [118.2, 0, 7.7], act: 'shrug', expr: 'shock', gaze: [120.0, 0.3, 6.3]});
-      P.push({who: 'shopper2', p: [121.8, 0, 7.7], act: 'cheer', expr: 'shock', gaze: [120.0, 0.3, 6.3]});
+      // Track visibly buckles into glowing red S-curve Sun Kink!
+      P.push({who: 'goldman', p: [118.8, 0, 7.7], act: 'shrug', expr: 'shock', gaze: [120.0, 0.3, 6.4]});
+      P.push({who: 'shopper2', p: [121.1, 0, 7.7], act: 'cheer', expr: 'shock', gaze: [120.0, 0.3, 6.4]});
       break;
     }
 
     case 'cone1': {
-      // Workshop (x=140): Engineer beside flat wheel!
-      P.push({who: 'goldman', p: [138.6, 0, 7.5], ...seq(lf, [[0, 'cross', 'angry'], [35, 'point', 'smug']]), gaze: [140.2, 0.7, 6.6]});
+      // Workshop (x=140): Both characters frame the wobbling red Flat Wheel rig in center!
+      P.push({who: 'goldman', p: [138.2, 0, 7.5], ...seq(lf, [[0, 'cross', 'angry'], [30, 'point', 'smug']]), gaze: [139.3, 1.05, 6.6]});
+      P.push({who: 'shopper2', p: [140.4, 0, 7.5], act: 'shrug', expr: 'worried', gaze: [139.3, 1.05, 6.6]});
       break;
     }
 
     case 'cone2': {
-      // Engineer beside spinning green Cone Wheel!
-      P.push({who: 'goldman', p: [138.6, 0, 7.5], ...seq(lf, [[0, 'point', 'grin'], [30, 'cheer', 'proud']]), gaze: [140.2, 0.7, 6.6]});
+      // Both characters frame the smooth green Cone Wheel rig in center!
+      P.push({who: 'goldman', p: [138.2, 0, 7.5], ...seq(lf, [[0, 'point', 'grin'], [28, 'cheer', 'proud']]), gaze: [139.3, 1.05, 6.6]});
+      P.push({who: 'shopper2', p: [140.4, 0, 7.5], act: 'cheer', expr: 'surprised', gaze: [139.3, 1.05, 6.6]});
       break;
     }
 
     case 'curve1': {
-      // Train glides smoothly without steering!
-      P.push({who: 'goldman', p: [138.4, 0, 7.6], act: 'cheer', expr: 'grin', gaze: [140.4, 0.9, 6.2]});
-      P.push({who: 'shopper2', p: [141.8, 0, 7.6], act: 'point', expr: 'happy', gaze: [140.4, 0.9, 6.2]});
+      // Train glides smoothly along CurvedTrack!
+      P.push({who: 'goldman', p: [138.8, 0, 7.6], act: 'cheer', expr: 'grin', gaze: [140.0, 0.8, 6.4]});
+      P.push({who: 'shopper2', p: [141.1, 0, 7.6], act: 'point', expr: 'happy', gaze: [140.0, 0.8, 6.4]});
       break;
     }
 
     case 'stone1': {
-      // Embankment (x=160): Engineer rejects solid concrete!
-      P.push({who: 'goldman', p: [158.6, 0, 7.6], ...seq(lf, [[0, 'cross', 'angry'], [30, 'shrug', 'smug']]), gaze: [160.2, 0.3, 6.4]});
+      // Embankment (x=160): Engineer & Passenger react to cracked ConcreteSlab!
+      P.push({who: 'goldman', p: [158.9, 0, 7.6], ...seq(lf, [[0, 'cross', 'angry'], [30, 'shrug', 'smug']]), gaze: [160.0, 0.3, 6.5]});
+      P.push({who: 'shopper2', p: [161.0, 0, 7.6], act: 'shrug', expr: 'worried', gaze: [160.0, 0.3, 6.5]});
       break;
     }
 
     case 'ballast1': {
-      // Engineer walks smoothly along crushed stone ballast bed!
+      // Engineer walks smoothly along rich crushed stone ballast bed!
       const dur = (SHOT_START.soak1 ?? 1031) - SHOT_START.ballast1;
       const u = cl(lf / Math.max(1, dur));
-      P.push({who: 'goldman', p: [158.2 + 2.2 * u, 0, 7.6], pace: 1.35, act: 'walk', expr: 'happy', gaze: [160.0, 0.2, 6.4]});
+      P.push({who: 'goldman', p: [158.6 + 2.2 * u, 0, 7.6], pace: 1.35, act: 'walk', expr: 'happy', gaze: [160.0, 0.2, 6.5]});
       break;
     }
 
     case 'soak1': {
-      // Rain & shocks soak into stones!
-      P.push({who: 'goldman', p: [158.6, 0, 7.6], act: 'point', expr: 'proud', gaze: [160.2, 0.4, 6.4]});
-      P.push({who: 'shopper2', p: [161.6, 0, 7.6], act: 'idle', expr: 'surprised', gaze: [160.2, 0.4, 6.4]});
+      // Rain cloud & shocks soak into stones!
+      P.push({who: 'goldman', p: [158.9, 0, 7.6], act: 'point', expr: 'proud', gaze: [160.0, 0.5, 6.5]});
+      P.push({who: 'shopper2', p: [161.0, 0, 7.6], act: 'idle', expr: 'surprised', gaze: [160.0, 0.5, 6.5]});
       break;
     }
 
     case 'payoff1': {
-      // Engineer & Passenger together beside track!
-      P.push({who: 'goldman', p: [158.8, 0, 7.6], act: 'talk', expr: 'proud', gaze: [161.2, 1.4, 7.6]});
-      P.push({who: 'shopper2', p: [161.2, 0, 7.6], act: 'cheer', expr: 'grin', gaze: [158.8, 1.4, 7.6]});
+      // Engineer & Passenger together beside rolling locomotive!
+      P.push({who: 'goldman', p: [159.0, 0, 7.6], act: 'talk', expr: 'proud', gaze: [160.9, 1.4, 7.6]});
+      P.push({who: 'shopper2', p: [160.9, 0, 7.6], act: 'cheer', expr: 'grin', gaze: [159.0, 1.4, 7.6]});
       break;
     }
 
     case 'payoff2': {
-      // Grand WS finale with Engineer, Passenger, Kid NPC & rolling Train!
-      P.push({who: 'goldman', p: [158.7, 0, 7.6], act: 'cheer', expr: 'proud', gaze: 'cam'});
-      P.push({who: 'shopper2', p: [161.3, 0, 7.6], act: 'cheer', expr: 'grin', gaze: 'cam'});
-      P.push({who: 'kid', p: [162.4, 0, 7.7], act: 'cheer', expr: 'happy', gaze: 'cam', bg: true});
+      // Grand WS finale with Engineer, Passenger, Kid NPC & rolling Train+Coach!
+      P.push({who: 'goldman', p: [158.8, 0, 7.6], act: 'cheer', expr: 'proud', gaze: 'cam'});
+      P.push({who: 'shopper2', p: [160.8, 0, 7.6], act: 'cheer', expr: 'grin', gaze: 'cam'});
+      P.push({who: 'kid', p: [162.0, 0, 7.7], act: 'cheer', expr: 'happy', gaze: 'cam', bg: true});
       break;
     }
   }
