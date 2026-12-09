@@ -1,59 +1,77 @@
-name: Render Railroad Short 720p
+name: Render 07_camel 720p
 
 on:
   workflow_dispatch:
 
 jobs:
-  chunk:
+  render-chunk:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        include:
-          - idx: '0'
-            frames: '0-156'
-          - idx: '1'
-            frames: '157-313'
-          - idx: '2'
-            frames: '314-470'
-          - idx: '3'
-            frames: '471-627'
-          - idx: '4'
-            frames: '628-784'
-          - idx: '5'
-            frames: '785-941'
-          - idx: '6'
-            frames: '942-1098'
-          - idx: '7'
-            frames: '1099-1257'
+        chunk:
+          - { id: 0, range: "0-164" }
+          - { id: 1, range: "165-329" }
+          - { id: 2, range: "330-494" }
+          - { id: 3, range: "495-659" }
+          - { id: 4, range: "660-824" }
+          - { id: 5, range: "825-989" }
+          - { id: 6, range: "990-1154" }
+          - { id: 7, range: "1155-1317" }
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Install Devanagari fonts
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core
-      - working-directory: code
-        run: npm install
-      - working-directory: code
-        run: VIDEO=06_railroad REMOTION_LOOK=full npx remotion render src/index.ts Video out/part_${{ matrix.idx }}.mp4 --frames=${{ matrix.frames }} --scale=0.75 --muted --timeout=180000 --gl=swangle
-      - uses: actions/upload-artifact@v4
+          node-version: "20"
+
+      - name: Install system deps & Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 fonts-noto-core || sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 fonts-noto-core
+
+      - name: Install npm dependencies
+        working-directory: code
+        run: npm ci
+
+      - name: Render chunk ${{ matrix.chunk.id }} (${{ matrix.chunk.range }})
+        working-directory: code
+        env:
+          VIDEO: 07_camel
+        run: npx remotion render src/index.ts 07_camel out/chunk_${{ matrix.chunk.id }}.mp4 --frames=${{ matrix.chunk.range }} --scale=0.75 --gl=swiftshader --concurrency=2
+
+      - name: Upload chunk ${{ matrix.chunk.id }}
+        uses: actions/upload-artifact@v4
         with:
-          name: part-${{ matrix.idx }}
-          path: code/out/part_${{ matrix.idx }}.mp4
+          name: chunk-${{ matrix.chunk.id }}
+          path: code/out/chunk_${{ matrix.chunk.id }}.mp4
 
   merge:
-    needs: chunk
+    needs: render-chunk
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
         with:
-          path: parts
-      - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          find parts -name 'part_*.mp4' | sort | sed "s/^/file '/;s/$/'/" > list.txt
-          ffmpeg -y -f concat -safe 0 -i list.txt -i code/public/06_railroad/voice.wav -i code/public/06_railroad/bed.wav -filter_complex "[1:a][2:a]amix=inputs=2:duration=first:dropout_transition=2[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest railroad_v1_720p.mp4
-      - uses: actions/upload-artifact@v4
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Merge chunks and mux audio
+        run: |
+          for i in $(seq 0 7); do
+            echo "file '$PWD/chunks/chunk_${i}.mp4'" >> list.txt
+          done
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy video_only.mp4
+          ffmpeg -y -i video_only.mp4 -i code/public/07_camel/voice.wav -i code/public/07_camel/bed.wav -filter_complex "[1:a]volume=1.0[v];[2:a]volume=0.85[b];[v][b]amix=inputs=2:duration=first:dropout_transition=2[aout]" -map 0:v -map "[aout]" -c:v copy -c:a aac -b:a 192k camel_v1_720p.mp4
+
+      - name: Upload final 720p video
+        uses: actions/upload-artifact@v4
         with:
-          name: railroad-v1-720p-video
-          path: railroad_v1_720p.mp4
+          name: camel-v1-720p-video
+          path: camel_v1_720p.mp4
