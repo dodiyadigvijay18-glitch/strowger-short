@@ -213,7 +213,7 @@ export const CitySkylineEnv: React.FC<{centre: [number, number]}> = ({centre: [c
 
 /** 9. Science / Medical Lab */
 export const LabHospitalEnv: React.FC<{centre: [number, number]; title?: string[]}> = ({centre: [cx, cz], title}) => {
-  const tex = useMemo(() => (title ? drawSign(title, {w: 512, h: 128, bg: '#1864ab', fg: '#ffffff'}) : null), [title]);
+  const tex = useMemo(() => (title ? drawSign(title, {w: 512, h: 128, bg: '#1864ab', fg: '#ffffff'}) : null), [title ? title.join('|') : '']);
   return (
     <group position={[cx, 0, cz]}>
       <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>

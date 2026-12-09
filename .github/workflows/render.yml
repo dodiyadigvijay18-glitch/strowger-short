@@ -38,7 +38,7 @@ jobs:
         working-directory: code
         env:
           VIDEO: 07_camel
-        run: npx remotion render src/index.ts Video out/chunk_${{ matrix.chunk.id }}.mp4 --frames=${{ matrix.chunk.range }} --scale=0.75 --gl=swangle --concurrency=2
+        run: npx remotion render src/index.ts Video out/chunk_${{ matrix.chunk.id }}.mp4 --frames=${{ matrix.chunk.range }} --scale=0.75 --gl=swangle --concurrency=1
 
       - name: Upload chunk ${{ matrix.chunk.id }}
         uses: actions/upload-artifact@v4

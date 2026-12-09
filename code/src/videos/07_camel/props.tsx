@@ -210,7 +210,7 @@ export const KidneyWaterSaver: React.FC<{p: V3; lf: number}> = ({p, lf}) => (
 
 /** Desert Banner Sign */
 export const DesertBanner: React.FC<{p: V3; title: string[]; bg?: string}> = ({p, title, bg = '#7a2e1d'}) => {
-  const tex = useMemo(() => drawSign(title, {w: 640, h: 160, bg, fg: '#fbf3e0'}), [title, bg]);
+  const tex = useMemo(() => drawSign(title, {w: 640, h: 160, bg, fg: '#fbf3e0'}), [title.join('|'), bg]);
   return (
     <group position={p}>
       <BoxInk pos={[-1.1, -1.3, -0.05]} size={[0.12, 2.6, 0.12]} color="#5c3a21" pad={0.01} />
