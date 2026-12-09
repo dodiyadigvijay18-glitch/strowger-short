@@ -1,77 +1,56 @@
-name: Render 07_camel 720p
+name: Render Animated Short
 
 on:
   workflow_dispatch:
+    inputs:
+      video:
+        description: 'Video folder (06_agloe_v1 or 05_agloe_10s)'
+        required: true
+        default: '06_agloe_v1'
+      look:
+        description: 'Lighting tier (full or lite)'
+        required: true
+        default: 'full'
+        type: choice
+        options:
+          - full
+          - lite
+      composition:
+        description: 'Composition (Preview = 540x960 fast, Video = 1080x1920 HD)'
+        required: true
+        default: 'Preview'
+        type: choice
+        options:
+          - Preview
+          - Video
 
 jobs:
-  render-chunk:
+  render:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        chunk:
-          - { id: 0, range: "0-164" }
-          - { id: 1, range: "165-329" }
-          - { id: 2, range: "330-494" }
-          - { id: 3, range: "495-659" }
-          - { id: 4, range: "660-824" }
-          - { id: 5, range: "825-989" }
-          - { id: 6, range: "990-1154" }
-          - { id: 7, range: "1155-1317" }
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
-
-      - name: Install system deps & Hindi fonts
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 fonts-noto-core || sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 fonts-noto-core
-
-      - name: Install npm dependencies
-        working-directory: code
-        run: npm ci
-
-      - name: Render chunk ${{ matrix.chunk.id }} (${{ matrix.chunk.range }})
-        working-directory: code
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: code/package-lock.json
+      - working-directory: code
+        run: npm ci || npm install
+      - working-directory: code
         env:
-          VIDEO: 07_camel
-        run: npx remotion render src/index.ts Video out/chunk_${{ matrix.chunk.id }}.mp4 --frames=${{ matrix.chunk.range }} --scale=0.75 --gl=swangle --concurrency=1
-
-      - name: Upload chunk ${{ matrix.chunk.id }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: chunk-${{ matrix.chunk.id }}
-          path: code/out/chunk_${{ matrix.chunk.id }}.mp4
-
-  merge:
-    needs: render-chunk
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
-
-      - name: Download all chunks
-        uses: actions/download-artifact@v4
-        with:
-          pattern: chunk-*
-          path: chunks
-          merge-multiple: true
-
-      - name: Merge chunks and mux audio
+          VIDEO: ${{ github.event.inputs.video }}
+        run: npm run gates
+      - working-directory: code
+        run: npx remotion browser ensure
+      - working-directory: code
+        env:
+          VIDEO: ${{ github.event.inputs.video }}
+          REMOTION_LOOK: ${{ github.event.inputs.look }}
         run: |
-          for i in $(seq 0 7); do
-            echo "file '$PWD/chunks/chunk_${i}.mp4'" >> list.txt
-          done
-          ffmpeg -y -f concat -safe 0 -i list.txt -c copy video_only.mp4
-          ffmpeg -y -i video_only.mp4 -i code/public/07_camel/voice.wav -i code/public/07_camel/bed.wav -filter_complex "[1:a]volume=1.0[v];[2:a]volume=0.85[b];[v][b]amix=inputs=2:duration=first:dropout_transition=2[aout]" -map 0:v -map "[aout]" -c:v copy -c:a aac -b:a 192k camel_v1_720p.mp4
-
-      - name: Upload final 720p video
-        uses: actions/upload-artifact@v4
+          mkdir -p out
+          npx remotion render src/index.ts ${{ github.event.inputs.composition }} "out/${VIDEO}_${REMOTION_LOOK}_${{ github.event.inputs.composition }}.mp4" --codec h264 --crf 18 --concurrency=4 --timeout=240000
+      - uses: actions/upload-artifact@v4
         with:
-          name: camel-v1-720p-video
-          path: camel_v1_720p.mp4
+          name: ${{ github.event.inputs.video }}-${{ github.event.inputs.look }}-${{ github.event.inputs.composition }}
+          path: code/out/*.mp4
+          retention-days: 14

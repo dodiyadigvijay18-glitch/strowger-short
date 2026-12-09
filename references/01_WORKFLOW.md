@@ -1,4 +1,4 @@
-# Workflow — the 4 steps
+# Workflow — the 4 steps (both styles)
 
 ## Step 1 · Give Claude eyes (references)
 Claude has no taste of its own — its taste is the reference you give it.
@@ -25,3 +25,8 @@ Claude has no taste of its own — its taste is the reference you give it.
 - Render on your own computer: a double-click render script (render.command / .bat) is ~30 s for a preview vs ~1.5 h for 15 s on a cloud machine.
 - Never delete a version: v1, v2, v3… each archived; one day the new version is worse and you go back in one click.
 - Put every improvement INTO the shared engine (characters, sets, camera, checkers) — not into one video's copy — so the next video starts better.
+
+## Build 10 seconds first (both styles)
+Our first video's version 1 was a full minute long and full of mistakes. Since then: build ~10 s first (for Roblox: `code/src/videos/03_roblox_10s`),
+check characters, light and camera on that, show it to the user, and only then build the rest of the story.
+Roblox style: the full method for growing your own world (agents, judge, versions) is in `roblox/R7_BUILD_YOUR_WORLD.md`.

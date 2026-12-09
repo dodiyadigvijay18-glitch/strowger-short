@@ -2,7 +2,7 @@
 Run them in parallel. Each agent edits ONLY its own files. Always start with "Answer in English only."
 
 ## Research round (read-only)
-> Answer in English only. Spawn 4 agents in parallel using a lighter model: one reads references/04_SHAPE_GUIDE.md, one reads references/03_CAMERA_GRAMMAR.md, one reads references/02_STORY_FORMULA.md, one reads library/environments/ENVIRONMENTS.md. Each returns the 3 most important rules for THIS video, one line each. Then show all 12 rules in one table.
+> Answer in English only. Spawn 4 agents in parallel using a lighter model: one reads references/04_SHAPE_GUIDE.md, one reads references/03_CAMERA_GRAMMAR.md, one reads references/02_STORY_FORMULA.md, one reads library/ricks-clips/environments/ENVIRONMENTS.md. Each returns the 3 most important rules for THIS video, one line each. Then show all 12 rules in one table.
 
 ## Fix round (one problem each)
 - **Characters agent** — "Compare our characters to the reference frames. Fix proportions, outlines, poses and joints. Edit only code/src/engine/chars/*."
