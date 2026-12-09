@@ -35,7 +35,7 @@ jobs:
       - working-directory: code
         run: npm install
       - working-directory: code
-        run: VIDEO=03_lemon REMOTION_LOOK=full npx remotion render src/index.ts Video out/part_${{ matrix.idx }}.mp4 --frames=${{ matrix.frames }} --scale=0.6667 --muted --timeout=180000 --gl=swangle
+        run: VIDEO=03_lemon REMOTION_LOOK=full npx remotion render src/index.ts Video out/part_${{ matrix.idx }}.mp4 --frames=${{ matrix.frames }} --scale=0.75 --muted --timeout=180000 --gl=swangle
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.idx }}
@@ -51,7 +51,7 @@ jobs:
           path: parts
       - run: |
           find parts -name 'part_*.mp4' | sort | sed "s/^/file '/;s/$/'/" > list.txt
-          ffmpeg -y -f concat -safe 0 -i list.txt -i code/public/03_lemon/voice.wav -i code/public/03_lemon/bed.wav -filter_complex "[1:a][2:a]amix=inputs=2:duration=first:dropout_transition=2[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest lemon_v1_720p.mp4
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && ffmpeg -y -f concat -safe 0 -i list.txt -i code/public/03_lemon/voice.wav -i code/public/03_lemon/bed.wav -filter_complex "[1:a][2:a]amix=inputs=2:duration=first:dropout_transition=2[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest lemon_v1_720p.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: lemon-v1-720p-video
