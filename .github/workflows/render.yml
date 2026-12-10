@@ -1,4 +1,4 @@
-name: Render 08_pickles 720p
+name: Render 09_no_dying_law 720p
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
       video:
         description: "Video folder name"
         required: false
-        default: "08_pickles"
+        default: "09_no_dying_law"
 
 jobs:
   render-chunk:
@@ -15,14 +15,14 @@ jobs:
       fail-fast: false
       matrix:
         chunk:
-          - { id: 0, range: "0-213" }
-          - { id: 1, range: "214-427" }
-          - { id: 2, range: "428-641" }
-          - { id: 3, range: "642-855" }
-          - { id: 4, range: "856-1069" }
-          - { id: 5, range: "1070-1283" }
-          - { id: 6, range: "1284-1497" }
-          - { id: 7, range: "1498-1708" }
+          - { id: 0, range: "0-299" }
+          - { id: 1, range: "300-599" }
+          - { id: 2, range: "600-899" }
+          - { id: 3, range: "900-1199" }
+          - { id: 4, range: "1200-1499" }
+          - { id: 5, range: "1500-1799" }
+          - { id: 6, range: "1800-2099" }
+          - { id: 7, range: "2100-2400" }
     steps:
       - uses: actions/checkout@v4
 
@@ -42,7 +42,7 @@ jobs:
       - name: Render chunk ${{ matrix.chunk.id }} (${{ matrix.chunk.range }})
         working-directory: code
         env:
-          VIDEO: ${{ github.event.inputs.video || '08_pickles' }}
+          VIDEO: ${{ github.event.inputs.video || '09_no_dying_law' }}
         run: npx remotion render src/index.ts Video out/chunk_${{ matrix.chunk.id }}.mp4 --frames=${{ matrix.chunk.range }} --scale=0.75 --gl=swangle --concurrency=1
 
       - name: Upload chunk ${{ matrix.chunk.id }}
@@ -69,7 +69,7 @@ jobs:
 
       - name: Merge chunks and mux audio
         env:
-          VIDEO: ${{ github.event.inputs.video || '08_pickles' }}
+          VIDEO: ${{ github.event.inputs.video || '09_no_dying_law' }}
         run: |
           for i in $(seq 0 7); do
             echo "file '$PWD/chunks/chunk_${i}.mp4'" >> list.txt
@@ -80,5 +80,5 @@ jobs:
       - name: Upload final 720p video
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.event.inputs.video || '08_pickles' }}-720p-video
-          path: ${{ github.event.inputs.video || '08_pickles' }}_720p.mp4
+          name: ${{ github.event.inputs.video || '09_no_dying_law' }}-720p-video
+          path: ${{ github.event.inputs.video || '09_no_dying_law' }}_720p.mp4
