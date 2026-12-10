@@ -17,46 +17,46 @@ export const TAKES: Take[] = [
     name: 'hook1',
     why: 'Frame 0 thumbnail: FS on Westminster glass case, guard & sneaking thief, then push in',
     keys: [
-      K(R.hook1, ['trophy_case', 'cop', 'preacher'], 'FS', -24, 11, 46, {move: 'arc', lead: 0, dur: 1.4, push: 1.06, dof: 2}),
-      K(R.hook1 + 1.7, ['trophy_case', 'preacher'], 'FS', -14, 12, 45, {move: 'dolly', dur: 1.1, push: 1.12, dof: 2}),
+      K(R.hook1, ['prop:trophy_case', 'cop', 'preacher'], 'FS', -24, 11, 46, {move: 'arc', lead: 0, dur: 1.4, push: 1.06, dof: 2}),
+      K(R.hook1 + 1.7, ['prop:trophy_case', 'preacher'], 'FS', -14, 12, 45, {move: 'dolly', dur: 1.1, push: 1.12, dof: 2}),
     ],
   },
   {
     name: 'heist1',
     why: 'FS on shattered glass case & shocked guard, then track escaping thief',
     keys: [
-      K(R.heist1, ['trophy_case', 'cop'], 'FS', 20, 12, 46, {push: 1.12, dof: 2}),
-      K(R.heist1 + 1.9, ['trophy_case', 'preacher', 'cop'], 'WS', 28, 11, 47, {move: 'dolly', dur: 1.1, push: 1.04, dof: 2}),
+      K(R.heist1, ['prop:trophy_case', 'cop'], 'FS', 20, 12, 46, {push: 1.12, dof: 2}),
+      K(R.heist1 + 1.9, ['prop:trophy_case', 'preacher', 'cop'], 'WS', 28, 11, 47, {move: 'dolly', dur: 1.1, push: 1.04, dof: 2}),
     ],
   },
   {
     name: 'heist2',
     why: 'FS focusing on stolen Jules Rimet Trophy & narrator, then arc to other side',
     keys: [
-      K(R.heist2, ['trophy_case', 'youngman'], 'FS', -18, 11, 45, {move: 'dolly', dur: 1.0, push: 1.12, dof: 2}),
-      K(R.heist2 + 2.1, ['trophy_case', 'youngman', 'cop'], 'FS', 14, 12, 46, {move: 'arc', dur: 1.2, push: 1.10, dof: 2}),
+      K(R.heist2, ['prop:trophy_case', 'youngman'], 'FS', -18, 11, 45, {move: 'dolly', dur: 1.0, push: 1.12, dof: 2}),
+      K(R.heist2 + 2.1, ['prop:trophy_case', 'youngman', 'cop'], 'FS', 14, 12, 46, {move: 'arc', dur: 1.2, push: 1.10, dof: 2}),
     ],
   },
   {
     name: 'stamps1',
     why: '3-step comparison: £3M Rare Stamps Board -> narrator -> £30k broken trophy case',
     keys: [
-      K(R.stamps1, ['stamps_board', 'youngman'], 'FS', 18, 11, 46, {push: 1.08, dof: 2}),
-      K(R.stamps1 + 2.4, ['stamps_board', 'youngman', 'cop'], 'WS', 6, 12, 47, {move: 'dolly', dur: 1.0, push: 1.05, dof: 2}),
-      K(R.stamps1 + 4.9, ['trophy_case', 'youngman', 'cop'], 'FS', -18, 12, 45, {move: 'dolly', dur: 1.1, push: 1.14, dof: 2}),
+      K(R.stamps1, ['prop:stamps_board', 'youngman'], 'FS', 18, 11, 46, {push: 1.08, dof: 2}),
+      K(R.stamps1 + 2.4, ['prop:stamps_board', 'youngman', 'cop'], 'WS', 6, 12, 47, {move: 'dolly', dur: 1.0, push: 1.05, dof: 2}),
+      K(R.stamps1 + 4.9, ['prop:trophy_case', 'youngman', 'cop'], 'FS', -18, 12, 45, {move: 'dolly', dur: 1.1, push: 1.14, dof: 2}),
     ],
   },
   {
     name: 'ransom1',
     why: 'FS on Red British Phone Booth ringing with £15,000 ransom call',
-    keys: [K(R.ransom1, ['phone_booth', 'cop'], 'FS', -22, 11, 46, {push: 1.14, dof: 2, track: 0, smooth: 0})],
+    keys: [K(R.ransom1, ['prop:phone_booth', 'cop'], 'FS', -22, 11, 46, {push: 1.14, dof: 2, track: 0, smooth: 0})],
   },
   {
     name: 'hunt1',
     why: 'FS on Scotland Yard Detective Board -> dolly across red-string clues',
     keys: [
-      K(R.hunt1, ['detective_board', 'cop', 'shopper2'], 'FS', 18, 12, 46, {move: 'arc', lead: 0.1, dur: 1.4, push: 1.10, dof: 2, track: 0, smooth: 0}),
-      K(R.hunt1 + 2.7, ['detective_board', 'cop'], 'FS', -14, 12, 45, {move: 'dolly', dur: 1.2, push: 1.14, dof: 2}),
+      K(R.hunt1, ['prop:detective_board', 'cop', 'shopper2'], 'FS', 18, 12, 46, {move: 'arc', lead: 0.1, dur: 1.4, push: 1.10, dof: 2, track: 0, smooth: 0}),
+      K(R.hunt1 + 2.7, ['prop:detective_board', 'cop'], 'FS', -14, 12, 45, {move: 'dolly', dur: 1.2, push: 1.14, dof: 2}),
     ],
   },
   {
@@ -71,43 +71,43 @@ export const TAKES: Take[] = [
     name: 'sniff1',
     why: 'FS focusing on Pickles sniffing newspaper bundle under park bush',
     keys: [
-      K(R.sniff1, ['park_bush', 'youngman'], 'FS', 20, 12, 45, {push: 1.14, dof: 2}),
-      K(R.sniff1 + 1.8, 'park_bush', 'FS', -12, 13, 45, {move: 'dolly', dur: 1.0, push: 1.16, dof: 2}),
+      K(R.sniff1, ['prop:park_bush', 'youngman'], 'FS', 20, 12, 45, {push: 1.14, dof: 2}),
+      K(R.sniff1 + 1.8, 'prop:park_bush', 'FS', -12, 13, 45, {move: 'dolly', dur: 1.0, push: 1.16, dof: 2}),
     ],
   },
   {
     name: 'bomb1',
     why: 'FS on BOMB?! alert above newspaper bundle + David shocked',
-    keys: [K(R.bomb1, ['park_bush', 'youngman'], 'FS', -18, 11, 45, {push: 1.16, dof: 2})],
+    keys: [K(R.bomb1, ['prop:park_bush', 'youngman'], 'FS', -18, 11, 45, {push: 1.16, dof: 2})],
   },
   {
     name: 'reveal1',
     why: 'FS on torn newspaper revealing gleaming BRAZIL 1962 World Cup Trophy -> reaction',
     keys: [
-      K(R.reveal1, ['park_bush', 'youngman'], 'FS', 16, 12, 45, {move: 'dolly', dur: 1.1, push: 1.14, dof: 2}),
-      K(R.reveal1 + 2.3, 'park_bush', 'FS', -10, 12, 44, {move: 'arc', dur: 1.2, push: 1.16, dof: 2}),
-      K(R.reveal1 + 4.6, ['park_bush', 'youngman'], 'FS', 22, 11, 46, {move: 'dolly', dur: 1.1, push: 1.10, dof: 2}),
+      K(R.reveal1, ['prop:park_bush', 'youngman'], 'FS', 16, 12, 45, {move: 'dolly', dur: 1.1, push: 1.14, dof: 2}),
+      K(R.reveal1 + 2.3, 'prop:park_bush', 'FS', -10, 12, 44, {move: 'arc', dur: 1.2, push: 1.16, dof: 2}),
+      K(R.reveal1 + 4.6, ['prop:park_bush', 'youngman'], 'FS', 22, 11, 46, {move: 'dolly', dur: 1.1, push: 1.10, dof: 2}),
     ],
   },
   {
     name: 'suspect1',
     why: 'FS on Police Interrogation Desk as cop suspects David',
     keys: [
-      K(R.suspect1, ['police_desk', 'cop', 'youngman'], 'FS', -18, 11, 46, {push: 1.10, dof: 2, track: 0, smooth: 0}),
-      K(R.suspect1 + 1.9, ['police_desk', 'youngman'], 'FS', 14, 11, 45, {move: 'dolly', dur: 1.0, push: 1.14, dof: 2}),
+      K(R.suspect1, ['prop:police_desk', 'cop', 'youngman'], 'FS', -18, 11, 46, {push: 1.10, dof: 2, track: 0, smooth: 0}),
+      K(R.suspect1 + 1.9, ['prop:police_desk', 'youngman'], 'FS', 14, 11, 45, {move: 'dolly', dur: 1.0, push: 1.14, dof: 2}),
     ],
   },
   {
     name: 'cleared1',
     why: 'FS on CLEARED! £5,000 REWARD & cheering David',
-    keys: [K(R.cleared1, ['police_desk', 'cop', 'youngman'], 'FS', 16, 11, 45, {push: 1.12, dof: 2})],
+    keys: [K(R.cleared1, ['prop:police_desk', 'cop', 'youngman'], 'FS', 16, 11, 45, {push: 1.12, dof: 2})],
   },
   {
     name: 'finale1',
     why: 'Dog of the Year podium push -> grand WS pull-back with Silver Medal Pickles & 1 Year Free Dog Food',
     keys: [
-      K(R.finale1, ['reward_podium', 'youngman', 'cop'], 'FS', -14, 11, 46, {push: 1.10, dof: 2}),
-      K(R.finale1 + 2.4, ['reward_podium', 'youngman', 'cop'], 'WS', 10, 12, 48, {move: 'dolly', dur: 1.4, push: 0.94, dof: 2}),
+      K(R.finale1, ['prop:reward_podium', 'youngman', 'cop'], 'FS', -14, 11, 46, {push: 1.10, dof: 2}),
+      K(R.finale1 + 2.4, ['prop:reward_podium', 'youngman', 'cop'], 'WS', 10, 12, 48, {move: 'dolly', dur: 1.4, push: 0.94, dof: 2}),
     ],
   },
 ];
