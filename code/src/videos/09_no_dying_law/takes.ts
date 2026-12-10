@@ -3,7 +3,7 @@ import {K, type Take, type Kick, type Whip, type Flash, type Props} from '../../
 import {SHOT_REAL as R} from './timeline';
 
 export const PROPS: Props = {
-  sign_post: [[22.0, 1.4, 6.2], [0.9, 1.2, 0.6]],
+  sign_post: [[22.0, 1.4, 6.2], [0.9, 1.2, 0.6]], village_sign: [[120.0, 1.4, 6.2], [0.9, 1.2, 0.6]],
   cemetery: [[120.0, 0.9, 6.2], [1.2, 0.9, 0.8]],
   court_bench: [[150.0, 0.95, 6.3], [1.1, 0.9, 0.6]],
   mayor_desk: [[150.0, 0.95, 6.3], [1.1, 0.9, 0.6]],
@@ -40,8 +40,8 @@ export const TAKES: Take[] = [
     name: 'village1',
     why: 'Sarpourenx 260 residents village setup',
     keys: [
-      K(R.village1, ['prop:sign_post', 'magee'], 'FS', -20, 11, 46, {push: 1.10, dof: 2, track: 0, smooth: 0}),
-      K(R.village1 + 3.0, ['prop:sign_post', 'magee', 'woman'], 'WS', 16, 12, 47, {move: 'dolly', dur: 1.3, push: 1.06, dof: 2}),
+      K(R.village1, ['prop:village_sign', 'magee'], 'FS', -20, 11, 46, {push: 1.10, dof: 2, track: 0, smooth: 0}),
+      K(R.village1 + 3.0, ['prop:village_sign', 'magee', 'woman'], 'WS', 16, 12, 47, {move: 'dolly', dur: 1.3, push: 1.06, dof: 2}),
     ],
   },
   {
