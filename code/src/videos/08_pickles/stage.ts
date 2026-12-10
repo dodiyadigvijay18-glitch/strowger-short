@@ -24,14 +24,14 @@ export function stage(f: number): Stage {
     case 'hook1': {
       // Westminster Hall: guard on watch, thief sneaking toward the glass display case (pure movement)
       P.push({who: 'cop', p: [20.7, 0, 7.5], act: 'idle', expr: 'neutral', gaze: [22.0, 1.4, 6.2]});
-      P.push({who: 'banker', p: [23.8 - Math.min(1, lf / 90) * 1.1, 0, 7.2], act: 'walk', expr: 'smirk', gaze: [22.0, 1.4, 6.2]});
+      P.push({who: 'preacher', p: [23.8 - Math.min(1, lf / 90) * 1.1, 0, 7.2], act: 'walk', expr: 'smirk', gaze: [22.0, 1.4, 6.2]});
       break;
     }
 
     case 'heist1': {
       // Glass shattered! Thief running away with trophy while guard reacts in shock
       P.push({who: 'cop', p: [20.8, 0, 7.6], act: 'shrug', expr: 'shock', gaze: [22.0, 1.4, 6.2]});
-      P.push({who: 'banker', p: [22.7 + Math.min(1, lf / 100) * 2.2, 0, 7.4], act: 'walk', expr: 'grin', gaze: [25.5, 1.3, 7.4]});
+      P.push({who: 'preacher', p: [22.7 + Math.min(1, lf / 100) * 2.2, 0, 7.4], act: 'walk', expr: 'grin', gaze: [25.5, 1.3, 7.4]});
       break;
     }
 

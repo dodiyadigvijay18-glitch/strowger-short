@@ -17,8 +17,8 @@ export const TAKES: Take[] = [
     name: 'hook1',
     why: 'Frame 0 thumbnail: FS on Westminster glass case, guard & sneaking thief, then push in',
     keys: [
-      K(R.hook1, ['trophy_case', 'cop', 'banker'], 'FS', -24, 11, 46, {move: 'arc', lead: 0, dur: 1.4, push: 1.06, dof: 2}),
-      K(R.hook1 + 1.7, ['trophy_case', 'banker'], 'FS', -14, 12, 45, {move: 'dolly', dur: 1.1, push: 1.12, dof: 2}),
+      K(R.hook1, ['trophy_case', 'cop', 'preacher'], 'FS', -24, 11, 46, {move: 'arc', lead: 0, dur: 1.4, push: 1.06, dof: 2}),
+      K(R.hook1 + 1.7, ['trophy_case', 'preacher'], 'FS', -14, 12, 45, {move: 'dolly', dur: 1.1, push: 1.12, dof: 2}),
     ],
   },
   {
@@ -26,7 +26,7 @@ export const TAKES: Take[] = [
     why: 'FS on shattered glass case & shocked guard, then track escaping thief',
     keys: [
       K(R.heist1, ['trophy_case', 'cop'], 'FS', 20, 12, 46, {push: 1.12, dof: 2}),
-      K(R.heist1 + 1.9, ['trophy_case', 'banker', 'cop'], 'WS', 28, 11, 47, {move: 'dolly', dur: 1.1, push: 1.04, dof: 2}),
+      K(R.heist1 + 1.9, ['trophy_case', 'preacher', 'cop'], 'WS', 28, 11, 47, {move: 'dolly', dur: 1.1, push: 1.04, dof: 2}),
     ],
   },
   {
