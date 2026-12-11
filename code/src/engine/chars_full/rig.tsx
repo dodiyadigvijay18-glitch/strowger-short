@@ -430,7 +430,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
             {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket)}
             <group position={[0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
               <group position={[0, SK.HC * hk, 0]}>
-                <Part p={headTex(c.who, view)} />
+                <Part p={headTex(c.who, view, p.expr)} />
                 {/* FACES: 3/4 turn - features slide up to ~0.16 m*turn toward the look side and compress; eyes sit low and close under the brows */}
                 {!back && <group position={[(side ? 0.12 : 0.16) * turn * hk, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
                   <Part p={eyesTex(eyeK, p.look * 2.2)} x={p.look * 0.024} y={-0.004} z={0.001} />

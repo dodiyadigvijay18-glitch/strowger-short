@@ -3,7 +3,8 @@ import {K, type Take, type Kick, type Whip, type Flash, type Props} from '../../
 import {SHOT_REAL as R} from './timeline';
 
 export const PROPS: Props = {
-  sign_post: [[22.0, 1.4, 6.2], [0.9, 1.2, 0.6]], village_sign: [[120.0, 1.4, 6.2], [0.9, 1.2, 0.6]],
+  sign_post: [[22.0, 1.4, 6.2], [0.9, 1.2, 0.6]],
+  village_sign: [[120.0, 1.4, 6.2], [0.9, 1.2, 0.6]],
   cemetery: [[120.0, 0.9, 6.2], [1.2, 0.9, 0.8]],
   court_bench: [[150.0, 0.95, 6.3], [1.1, 0.9, 0.6]],
   mayor_desk: [[150.0, 0.95, 6.3], [1.1, 0.9, 0.6]],

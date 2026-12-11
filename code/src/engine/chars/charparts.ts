@@ -25,7 +25,7 @@ const INK_DX = 0.005, INK_DY = 0.007;   // SHAPE: brush weight - ink is heavier 
 const LIMB = '#3a2a2c';                 // stick limbs (reference: dark sticks + ball hands)
 const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 
-export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop';
+export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop' | 'boss' | 'worker' | 'worker2' | 'worker3' | 'lady' | 'lady2';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -50,6 +50,12 @@ export const LOOKS: Record<Who, Look> = {
   preacher: {skin: '#f2d4b8', hair: '#2a2024', hairStyle: 'part', hat: 'fedora', hatCol: '#26242c', hatBand: '#4a4650', outfit: 'suit', main: '#2b2a33', second: '#f8f4ea', accent: '#f8f4ea', pants: '#24232a', shoe: '#1a1618'},
   rancher: {skin: '#e2b48e', hair: '#6a4a2a', hairStyle: 'part', hat: 'fedora', hatCol: '#c89a5a', hatBand: '#6a3a1e', outfit: 'vest', main: '#8a5a32', second: '#e8d8b8', accent: '#b2391f', pants: '#4a5a7a', mustache: true, wide: 1.1, shoe: '#5a3a22'},
   cop: {skin: '#f0d0b2', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#26324e', outfit: 'suit', main: '#2e3c62', second: '#e8eaf0', accent: '#d8b040', pants: '#26324e', mustache: true, shoe: '#16161c'},
+  boss: {skin: '#f7e4d2', hair: '#8c8a94', hairStyle: 'part', outfit: 'suit', main: '#1f2a46', second: '#f4ead6', accent: '#d0262f', pants: '#161c30', shoe: '#14121a'},
+  worker: {skin: '#f2c98a', hair: '#4a3020', hairStyle: 'part', outfit: 'vest', main: '#3f9a8c', second: '#f4ead6', accent: '#2f6f73', pants: '#2c3a52', shoe: '#2a1d1a'},
+  worker2: {skin: '#f7e4d2', hair: '#1a1620', hairStyle: 'slick', outfit: 'vest', main: '#5b8fd0', second: '#f4ead6', accent: '#2c4a8a', pants: '#2a2f45', shoe: '#1e1a22'},
+  worker3: {skin: '#f2d6bd', hair: '#2a1f1a', hairStyle: 'part', outfit: 'vest', main: '#e0883a', second: '#f4ead6', accent: '#8a4a1a', pants: '#3a3a48', glasses: true, shoe: '#2a1d1a'},
+  lady: {skin: '#fbeadb', hair: '#6a3a22', hairStyle: 'bob', outfit: 'dress', main: '#8f6aa8', second: '#f4ead6', accent: '#5a3a78', scale: 0.97, shoe: '#2a1d1a'},
+  lady2: {skin: '#f8e6d6', hair: '#d0a040', hairStyle: 'wave', outfit: 'dress', main: '#d0532f', second: '#f4ead6', accent: '#7a2f1c', scale: 0.97, glasses: true, shoe: '#4a2418'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -71,6 +77,12 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   preacher:   {w: 0.98, h: 1.0, jaw: -0.05, sq: 2.3, sk: 0.02, lean: -0.011, tilt: 0.0},     // narrowest ball, stiff
   rancher:    {w: 1.05, h: 0.97, jaw: 0.14, sq: 2.45, sk: 0.03, lean: 0.018, tilt: 0.16},    // wide square jaw
   cop:        {w: 1.03, h: 0.98, jaw: 0.1, sq: 2.35, sk: 0.0, lean: 0.0, tilt: 0.0},         // square jaw, upright
+  boss:       {w: 1.04, h: 0.98, jaw: 0.1, sq: 2.2, sk: 0.02, lean: 0.016, tilt: 0.05},     // office boss, dumpling ball
+  worker:     {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.1, sk: 0.03, lean: -0.012, tilt: -0.08},    // relaxed worker
+  worker2:    {w: 1.01, h: 0.99, jaw: 0.02, sq: 2.25, sk: -0.02, lean: 0.01, tilt: 0.06},    // neat worker
+  worker3:    {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.3, sk: 0.02, lean: 0.0, tilt: -0.1},       // glasses worker
+  lady:       {w: 1.0, h: 0.99, jaw: -0.05, sq: 2.0, sk: -0.03, lean: 0.012, tilt: 0.0},     // round egg
+  lady2:      {w: 1.0, h: 0.99, jaw: -0.06, sq: 2.0, sk: 0.02, lean: -0.01, tilt: 0.04},     // round egg
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */

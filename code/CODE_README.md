@@ -1,48 +1,32 @@
-# Reference code — one mini studio for both styles (Three.js + @react-three/fiber + Remotion, TypeScript)
-Tested: installs, type-checks, passes the checks and renders all four example videos.
+# Reference code — a working mini studio (Three.js + @react-three/fiber + Remotion, TypeScript)
+Tested: installs, type-checks, passes the checkers and renders the example video.
 
 ## Run it
-1. Install Node.js (LTS) from nodejs.org (and ffmpeg + Python 3 for the voice / caption / lip-sync tools).
-2. Mac: double-click `render.command` → pick a video → checks → (Ricks Clips only: LIGHT Lite / Full / Both) → Preview or Full HD → `out/`.
-   Any OS (terminal): `npm install`, then `VIDEO=02_roblox_midnight npm run gates`, `VIDEO=02_roblox_midnight npm run preview`
-   (Windows: `set VIDEO=02_roblox_midnight` first). Edit live: `VIDEO=03_roblox_10s npm run studio`.
-Render on your own computer (fast). A cloud sandbox is fine for single stills, not for whole videos.
-
-## The example videos (src/videos/)
-| folder | style | what |
-|---|---|---|
-| `01_example` | Ricks Clips | grocery / downtown example (no voice) |
-| `02_roblox_midnight` | Roblox | **our final film "Midnight Ice Cream"** (33 s, night street, truck, small rooms, voice, captions, lip sync) |
-| `03_roblox_10s` | Roblox | **start here**: 10 s, two characters meet on the day street and wave (no voice) |
-| `04_roblox_day_house` | Roblox | the same story in daylight in the FULL house (kitchen, kid's room) + shops |
-| `_template` | Ricks Clips | empty template |
+1. Install Node.js (LTS) from nodejs.org.
+2. Mac: double-click `render.command` (installs once, runs the checks, asks LIGHT: Lite / Full / Both, renders to `out/`).
+   Any OS: `npm install` → `npm run gates` → `npm run still` (one frame, Lite) / `npm run still:full` → `npm run preview` / `npm run preview:full`.
+   Windows: set the light with `set REMOTION_LOOK=full` before the npx command.
+3. Edit live: `npm run studio`.
+Rendering happens on your own computer (fast). Don't render on a cloud machine.
 
 ## Make your own video
-Copy the closest example to `src/videos/05_my_story` (Roblox: copy `03_roblox_10s` for the first 10 s, `02`/`04` to see a full story), then edit:
-- `timeline.ts` — words + shots (generated from your voice with `src/engine/tools/timeline.py`)
-- `stage.ts` — who stands / walks where per frame (Roblox: `ROBLOX(f)` returns the characters)
-- `takes.ts` — the camera, one take per shot (`K(...)`, see references/roblox/R2_DIRECTING.md)
-- `set.tsx` — which sets / props / characters are on screen, AUDIO files, face lights, lip sync
-- `look.ts` — light per time (`TOD`)
-- `solids.ts` — collision boxes for the checks · `VERSION` — v1, v2… (bump it for every new render)
-Then run render.command and pick it.
+Copy `src/videos/01_example` to `src/videos/02_my_story`, then edit:
+timeline.ts (words + shots; generated from your voice with `src/engine/tools/timeline.py`), stage.ts (who stands where),
+takes.ts (camera), set.tsx (which sets/props), look.ts (story mood). Then run render.command and pick it.
 
-## Tools (src/engine/tools/)
-| tool | what |
-|---|---|
-| `voice_roblox.sh in.wav out.wav [1.36] [1.25]` | the Roblox voice trick (pitch ×1.36, speed ×1.25) |
-| `timeline.py script.txt words.json voice.wav timeline.ts` | real voice word timings (Whisper) → timeline + captions |
-| `mouth.py voice.wav mouth.ts` | voice loudness per frame → lip sync |
-| `sheet.py`, `sbs.py` | contact sheets / side-by-side compare (watch the WHOLE video) |
-| `stills.mjs` | render single frames headless (cloud) |
-
-## Engine map (src/engine/) — read ENGINE.md
 | path | what |
 |---|---|
-| chars/roblox.tsx | 10 Roblox characters, 12 expressions, IK walk / run / sleepwalk, IK hands, wave, sit, talk |
-| kits/suburb/* | Roblox town: suburb street, shops, full house, small rooms, ice-cream truck, props, materials |
-| chars/charparts.ts, rig.tsx (+ chars_full/) | 20 Ricks Clips characters, rig, faces (Full light swaps in chars_full) |
-| kits/grocery/*, kits/downtown/* | Ricks Clips sets: grocery store, 1930s street, cars, parking meters |
-| look/look.ts, premium.ts, ink.ts, draw.ts | all light + colour (Ricks Clips day/golden… and Roblox rbx* looks), textures |
-| render/Video.tsx | the composition: lights, post chain, captions |
-| core/*, camera/*, check/* | clock, staging, camera takes, logic + framing checks, gates |
+| src/engine/chars/charparts.ts | 20 characters (LOOKS, SHAPES), body parts, faces, 16 expressions |
+| src/engine/chars/rig.tsx | character rig: poses, walk, grips (cart handle), carrying, gaze, mouth |
+| src/engine/kits/grocery/store.tsx | grocery interior + shop front + shopping cart + extras |
+| src/engine/kits/downtown/* | 1930s street block (28 shops), cars, parking meters, street clock |
+| src/engine/look/draw.ts | procedural textures (brick, tiles, wallpaper, signs, labels, coins, clock…) |
+| src/engine/look/look.ts, premium.ts, ink.ts | Premium light + colour (Lite): sun shadows over the whole frame, grade, sunsets, AO (off on faces), outlines |
+| src/engine/chars_full/* | Full light: sun-following ball face shading, brush line weight, wedge brows, black glasses (swapped in when REMOTION_LOOK=full) |
+| src/engine/render/Video.tsx | Render: lights, post chain (AO > bloom > ink > lens > tone > colour > grade > grain), captions |
+| src/engine/core/* | clock (shots/words → frames), staging (paths, cars, seats, auto-gaze) |
+| src/engine/camera/* | framing solver + continuous camera "takes" |
+| src/engine/check/* | logic checker, framing checker, hard gates |
+| src/engine/tools/* | timeline.py (voice words → timeline), sheet.py (contact sheets), align.py, sbs.py |
+
+Light tiers: see `../references/08_PREMIUM_LIGHT.md`.

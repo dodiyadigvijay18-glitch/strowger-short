@@ -19,7 +19,7 @@ export const V5 = V4 || X('v5');
 
 /** time of day / light setup per story beat (todAt): day street, golden-hour street (later beats), practical-lit workshop interior */
 /** indoor (ENGINE v1.1): daylight interior (the grocery) - day rig, calmer colour so teal/blue tiles and shelves do not clip */
-export type Tod = 'day' | 'golden' | 'workshop' | 'indoor' | 'roblox' | 'rbxsoft' | 'rbxnight' | 'rbxkitchen' | 'rbxdayin' | 'rbxday' | 'rbxhouse';
+export type Tod = 'day' | 'golden' | 'workshop' | 'indoor';
 
 /** soft 5-step toon ramp (linear filtered): deep, slightly cool core shadow -> clean white. Replaces v3 `ramp` (0.47/0.75/1.0 nearest). */
 export const LOOK_RAMP = (() => {
@@ -115,7 +115,7 @@ export const LOOK_SKY: Record<Tod, Sky> = V5 ? {day: SKY_V5, golden: SKY_V5, wor
 LOOK_SKY.workshop = LOOK_SKY.day;
 
 /** characters are unlit painted billboards: give them the light colour, never a brown cast (heads must stay white). */
-export const LOOK_CHAR_TINT: Record<Tod, string> = <any>{day: '#fffdf9', golden: V5 ? '#fff1e2' : '#fff2e6', workshop: V5 ? '#fffdf9' : '#fff6ec'};
+export const LOOK_CHAR_TINT: Record<Tod, string> = <any>{day: '#fff1de', golden: V5 ? '#fff1e2' : '#fff2e6', workshop: V5 ? '#fffdf9' : '#fff6ec'};
 /** soft halo behind characters (separates them from busy backgrounds, reads as rim) */
 export const LOOK_HALO: Record<Tod, {color: string; opacity: number}> = <any>{day: {color: '#e6f0ff', opacity: 0.16}, golden: {color: '#ffd7a8', opacity: 0.22}, workshop: {color: '#ffe2b8', opacity: 0.16}};
 
@@ -240,105 +240,3 @@ export const todAt = (f: number): Tod => {
   if (r === 'workshop') return r;
   return X('allgold') ? 'golden' : r;
 };
-
-
-// ---- ENGINE v2.1 (2026-11-29) 'roblox' = Roblox-story-shorts light (measured against viral Roblox shorts, Teaching video 4 refs):
-// warm afternoon sun, clean blue sky fill (no plum/violet shadows: refs shadow green-vs-magenta -0.06 vs ours -0.17), more contrast
-// (refs p5 0.14 vs ours 0.18), denser colour (sat 0.49 vs 0.45), a little darker overall (0.46 vs 0.51), soft glow, no ink, almost no grain.
-(LOOK_LIGHT as any).roblox = {sun: '#fff3e3', sunI: XV('rsun', 4.9), sunOff: [9, 7.6, 6.8] as [number, number, number],
-  skyFill: '#9cc0f2', groundFill: '#cbc4b8', hemiI: XV('rhemi', 0.62), amb: '#d0dcf2', ambI: 0.16,
-  rim: '#fff6ea', rimI: 1.1, bounce: '#ffe8cc', bounceI: 0.24, shadowRadius: XV('shr', 3)};
-(LOOK_FOG as any).roblox = {color: '#cfe1f5', near: 48, far: 210};
-LOOK_SKY.roblox = LOOK_SKY.day;
-LOOK_CHAR_TINT.roblox = '#ffffff';
-LOOK_HALO.roblox = {color: '#fff4e0', opacity: 0.06};
-LOOK_BG.roblox = '#cfe1f5';
-LOOK_GRADE.roblox = {ky: [0.0, 0.045, 0.15, 0.39, 0.69, 0.895, 0.985], sat: [1.3, 1.55, 1.2], tintS: [XV('rtsb', 0.014), XV('rtsr', -0.012)], tintM: [0.008, -0.006], tintH: [0.002, 0.0], vig: [0.26, 0.45]};
-if (LOOK_COLOUR) LOOK_COLOUR.roblox = {vib: [0.12, 0.08, 0.3, 0.5], hue: [0.08, -0.05, 0.05, -0.2], hue2: [0.05, 0.9]};
-/** per time-of-day post overrides (ink off, grain, bloom, DOF scale) */
-/** ao (optional, 2026-11-30): screen-space AO strength multiplier for this tod (undefined = engine default, untouched) */
-export const LOOK_POST: Partial<Record<Tod, {ink: boolean; noise: number; bloomI: number; bloomT: number; dof: number; ao?: number}>> = {
-  roblox: {ink: false, noise: 0.012, bloomI: 0.42, bloomT: 0.86, dof: 1.2},
-};
-
-// ---- 'rbxsoft' (2026-11-29, Roblox suburb): soft even daylight like the reference shorts — strong sky fill, light soft shadows,
-// near-neutral grade (no crushed mids, little extra saturation), weak vignette, white clouds. 'roblox' above stays for 05 (frozen).
-(LOOK_LIGHT as any).rbxsoft = {sun: '#fff6ea', sunI: XV('ssun', 4.3), sunOff: [8, 9.5, 7.5] as [number, number, number],
-  skyFill: '#cfe0f5', groundFill: '#e2dccf', hemiI: XV('shemi', 1.4), amb: '#e8eef8', ambI: 0.35,
-  rim: '#ffffff', rimI: 0.7, bounce: '#fff2e0', bounceI: 0.35, shadowRadius: XV('sshr', 12)};
-(LOOK_FOG as any).rbxsoft = {color: '#d8e6f4', near: 70, far: 280};
-LOOK_SKY.rbxsoft = LOOK_SKY.day;
-LOOK_CHAR_TINT.rbxsoft = '#ffffff';
-LOOK_HALO.rbxsoft = {color: '#ffffff', opacity: 0.0};
-LOOK_BG.rbxsoft = '#dfe9f3';
-LOOK_GRADE.rbxsoft = {ky: [0.0, 0.085, 0.235, 0.5, 0.765, 0.925, 0.995], sat: [1.0, XV('ssat', 1.04), 0.98], tintS: [0.006, -0.004], tintM: [0.0, 0.0], tintH: [-0.004, 0.003], vig: [0.1, 0.32]};
-if (LOOK_COLOUR) LOOK_COLOUR.rbxsoft = {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.0, 0.0, 0.0, 0.0], hue2: [0.0, 0.95]};
-(LOOK_POST as any).rbxsoft = {ink: false, noise: 0.008, bloomI: 0.3, bloomT: 0.9, dof: 1.25};
-
-// ---- 'rbxnight' (2026-11-29, ice-cream story): Roblox suburb at night — cool moonlight key with soft shadows, deep blue fill,
-// warm practicals (street lamps, windows, truck eyes) carry the picture; blue shadows, stronger bloom for glows, dark vignette.
-(LOOK_LIGHT as any).rbxnight = {sun: '#9fb6ff', sunI: XV('nsun', 1.5), sunOff: [-7, 10, -6] as [number, number, number],
-  skyFill: '#3c5296', groundFill: '#1a2038', hemiI: XV('nhemi', 0.75), amb: '#4a5c9a', ambI: 0.22,
-  rim: '#8fb0ff', rimI: 0.9, bounce: '#2a3050', bounceI: 0.1, shadowRadius: 8};
-(LOOK_FOG as any).rbxnight = {color: '#1a2546', near: 30, far: 150};
-LOOK_SKY.rbxnight = LOOK_SKY.day;
-LOOK_CHAR_TINT.rbxnight = '#dfe6ff';
-LOOK_HALO.rbxnight = {color: '#ffd9a0', opacity: 0.0};
-LOOK_BG.rbxnight = '#0f1a36';
-LOOK_GRADE.rbxnight = {ky: [0.0, 0.05, 0.16, 0.4, 0.68, 0.88, 0.99], sat: [1.05, 1.08, 1.0], tintS: [0.02, -0.004], tintM: [0.006, 0.0], tintH: [-0.006, 0.006], vig: [0.22, 0.5]};
-if (LOOK_COLOUR) LOOK_COLOUR.rbxnight = {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.0, 0.0, 0.0, 0.0], hue2: [0.0, 0.95]};
-(LOOK_POST as any).rbxnight = {ink: false, noise: 0.012, bloomI: 0.75, bloomT: 0.72, dof: 1.25};
-
-// ---- 'rbxkitchen' (2026-11-30, judge v2 fix): night INTERIOR lit by its own warm pendant. Same night blue outside the window,
-// but the sky fill is weaker + warmer, bloom only on real highlights (threshold 0.9) so skin is not hazed, softer grade.
-(LOOK_LIGHT as any).rbxkitchen = {sun: '#9fb6ff', sunI: 0.5, sunOff: [-7, 10, -6] as [number, number, number],
-  skyFill: '#7f8fb8', groundFill: '#4a3a30', hemiI: 0.7, amb: '#8a90b0', ambI: 0.28,
-  rim: '#8fb0ff', rimI: 0.5, bounce: '#ffd9b0', bounceI: 0.25, shadowRadius: 8};
-(LOOK_FOG as any).rbxkitchen = {color: '#1a2546', near: 30, far: 150};
-LOOK_SKY.rbxkitchen = LOOK_SKY.day;
-LOOK_CHAR_TINT.rbxkitchen = '#fff4ea';
-LOOK_HALO.rbxkitchen = {color: '#ffd9a0', opacity: 0.0};
-LOOK_BG.rbxkitchen = '#0f1a36';
-LOOK_GRADE.rbxkitchen = {ky: [0.0, 0.06, 0.19, 0.45, 0.72, 0.9, 0.985], sat: [1.0, 1.02, 0.96], tintS: [0.012, -0.004], tintM: [0.0, 0.0], tintH: [-0.004, 0.004], vig: [0.18, 0.45]};
-if (LOOK_COLOUR) LOOK_COLOUR.rbxkitchen = {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.0, 0.0, 0.0, 0.0], hue2: [0.0, 0.95]};
-(LOOK_POST as any).rbxkitchen = {ink: false, noise: 0.01, bloomI: 0.35, bloomT: 0.9, dof: 1.25};
-
-// ---- 'rbxdayin' (2026-11-30, 10_midnight_day): DAYTIME INTERIOR, one believable light: the sun comes in through the back-wall window
-// (-z, room kits put the window there) and throws a soft-edged patch with real wall/window-frame shadows, the "rim" directional is the
-// sky through the same window, front fill = soft neutral sky bounce (hemi + amb + warm floor bounce from the camera side). No practicals.
-// Neutral-warm white balance, low bloom (no milky haze on faces), grade close to rbxsoft but with a touch more mid contrast.
-(LOOK_LIGHT as any).rbxdayin = {sun: '#fff2df', sunI: XV('isun', 5.2), sunOff: [-2.6, 4.3, -8.2] as [number, number, number],   // ~26 deg: the window patch reaches the middle of the room (rim on the characters)
-  skyFill: '#e4ecf8', groundFill: '#efe4d2', hemiI: XV('ihemi', 2.0), amb: '#f4f1ec', ambI: XV('iamb', 0.55),
-  rim: '#f2f6ff', rimI: 0.55, bounce: '#fff0de', bounceI: XV('ibounce', 0.9), shadowRadius: 10};
-(LOOK_FOG as any).rbxdayin = {color: '#dde9f5', near: 70, far: 280};
-LOOK_SKY.rbxdayin = LOOK_SKY.day;
-LOOK_CHAR_TINT.rbxdayin = '#ffffff';
-LOOK_HALO.rbxdayin = {color: '#ffffff', opacity: 0.0};
-LOOK_BG.rbxdayin = '#cfe2f6';
-LOOK_GRADE.rbxdayin = {ky: [0.0, 0.075, 0.225, 0.49, 0.76, 0.92, 0.99], sat: [1.0, 1.06, 0.98], tintS: [0.004, -0.002], tintM: [0.0, 0.0], tintH: [-0.003, 0.003], vig: [0.1, 0.32]};
-if (LOOK_COLOUR) LOOK_COLOUR.rbxdayin = {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.0, 0.0, 0.0, 0.0], hue2: [0.0, 0.95]};
-(LOOK_POST as any).rbxdayin = {ink: false, noise: 0.008, bloomI: 0.12, bloomT: 0.96, dof: 1.25, ao: XV('iao', 0.3)};   // AO 0.3: in room close-ups the 0.9 m AO turned walls / corners navy (read as night)
-
-// ---- 'rbxday' (2026-11-30, 10_midnight_day): STREET daylight = rbxsoft (08/06 keep using rbxsoft unchanged) with a little more sky fill +
-// sun, because the day street has no lamp pools any more (09/08 night lamps used to lift the encounter area). Same grade / post.
-(LOOK_LIGHT as any).rbxday = {...(LOOK_LIGHT as any).rbxsoft, sunI: XV('dsun', 4.7), hemiI: XV('dhemi', 1.65), ambI: 0.42};
-(LOOK_FOG as any).rbxday = (LOOK_FOG as any).rbxsoft;
-LOOK_SKY.rbxday = LOOK_SKY.rbxsoft; LOOK_CHAR_TINT.rbxday = LOOK_CHAR_TINT.rbxsoft; LOOK_HALO.rbxday = LOOK_HALO.rbxsoft; LOOK_BG.rbxday = LOOK_BG.rbxsoft;
-LOOK_GRADE.rbxday = LOOK_GRADE.rbxsoft;
-if (LOOK_COLOUR) LOOK_COLOUR.rbxday = LOOK_COLOUR.rbxsoft;
-(LOOK_POST as any).rbxday = {...(LOOK_POST as any).rbxsoft, ao: XV('dao', 0.75)};
-
-// ---- 'rbxhouse' (2026-11-30, FULL HOUSE kit day light): the house has its OWN window suns (house.tsx), so the global fill must be
-// much lower than rbxdayin (that one was tuned for the small room kits). rbxdayin + the house lights = double fill -> milky, flat, blown
-// white ceilings. Here: low sky/amb fill, warm floor bounce, more AO for corners/furniture contact, contrast grade, almost no bloom.
-(LOOK_LIGHT as any).rbxhouse = {sun: '#ffeacc', sunI: XV('hsun', 4.6), sunOff: [-2.6, 4.3, -8.2] as [number, number, number],
-  skyFill: '#dde7f5', groundFill: '#d8c2a2', hemiI: XV('hhemi', 1.3), amb: '#eee8de', ambI: XV('hamb', 0.28),
-  rim: '#f2f6ff', rimI: 0.45, bounce: '#ffe4c4', bounceI: XV('hbounce', 0.4), shadowRadius: 6};
-(LOOK_FOG as any).rbxhouse = {color: '#dde9f5', near: 70, far: 280};
-LOOK_SKY.rbxhouse = LOOK_SKY.day;
-LOOK_CHAR_TINT.rbxhouse = '#ffffff';
-LOOK_HALO.rbxhouse = {color: '#ffffff', opacity: 0.0};
-LOOK_BG.rbxhouse = '#cfe2f6';
-LOOK_GRADE.rbxhouse = {ky: [0.0, 0.055, 0.18, 0.44, 0.72, 0.895, 0.985], sat: [1.04, 1.1, 1.0], tintS: [0.004, -0.004], tintM: [0.003, 0.0], tintH: [-0.004, 0.006], vig: [0.18, 0.42]};
-if (LOOK_COLOUR) LOOK_COLOUR.rbxhouse = {vib: [0.0, 0.08, 0.3, 0.5], hue: [0.0, 0.0, 0.0, 0.0], hue2: [0.0, 0.95]};
-(LOOK_POST as any).rbxhouse = {ink: false, noise: 0.008, bloomI: 0.06, bloomT: 0.97, dof: 1.25, ao: XV('hao', 0.6)};
